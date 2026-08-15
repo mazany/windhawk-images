@@ -27,14 +27,18 @@ images repository — see [`aubymori/images`](https://github.com/aubymori/images
 `<mod-id>` is the mod's `@id`, matching its filename in the catalog — not the name of
 the repository the mod is developed in.
 
-## The two rules
+## The two conventions
 
-**1. Reference images by commit SHA, never by branch.**
+These are the rules I follow here, not rules the Windhawk catalog enforces. Most
+published mods reference images by branch and are perfectly fine; the reasoning
+below is why I'd rather not.
+
+**1. Reference images by commit SHA rather than by branch.**
 
 ```
-✅ https://raw.githubusercontent.com/mazany/windhawk-images/<40-char-sha>/<mod-id>/before.png
-❌ https://raw.githubusercontent.com/mazany/windhawk-images/main/<mod-id>/before.png
-❌ https://raw.githubusercontent.com/mazany/windhawk-images/refs/heads/main/<mod-id>/before.png
+used here:      https://raw.githubusercontent.com/mazany/windhawk-images/<40-char-sha>/<mod-id>/before.png
+also works:     https://raw.githubusercontent.com/mazany/windhawk-images/main/<mod-id>/before.png
+                https://raw.githubusercontent.com/mazany/windhawk-images/refs/heads/main/<mod-id>/before.png
 ```
 
 This is not only rot-insurance. The mods repository mirrors each referenced image and
@@ -43,7 +47,8 @@ windhawk.net serves **the mirror**, not this repository — and the mirror is fe
 [`scripts/archive_mod_images.py`](https://github.com/ramensoftware/windhawk-mods/blob/main/scripts/archive_mod_images.py),
 which downloads only `if not image_path.exists()`. Replacing the file behind a branch
 URL therefore changes nothing in the catalog, silently and permanently. Changing the
-picture requires changing the URL, and a commit SHA guarantees that automatically.
+picture requires changing the URL, and a commit SHA guarantees that automatically —
+with a branch URL you have to remember to rename the file, every time, forever.
 
 **2. Never delete, rename or rewrite anything already referenced by a published mod.**
 
