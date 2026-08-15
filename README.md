@@ -37,8 +37,9 @@ the repository the mod is developed in.
 ❌ https://raw.githubusercontent.com/mazany/windhawk-images/refs/heads/main/<mod-id>/before.png
 ```
 
-This is not only rot-insurance. The mods repository archives an image **once per URL**
-and never re-fetches it — see
+This is not only rot-insurance. The mods repository mirrors each referenced image and
+windhawk.net serves **the mirror**, not this repository — and the mirror is fetched
+**once per URL** and never refreshed. See
 [`scripts/archive_mod_images.py`](https://github.com/ramensoftware/windhawk-mods/blob/main/scripts/archive_mod_images.py),
 which downloads only `if not image_path.exists()`. Replacing the file behind a branch
 URL therefore changes nothing in the catalog, silently and permanently. Changing the
@@ -46,8 +47,12 @@ picture requires changing the URL, and a commit SHA guarantees that automaticall
 
 **2. Never delete, rename or rewrite anything already referenced by a published mod.**
 
-The archiver calls `raise_for_status()`, so a URL that 404s fails the catalog's deploy.
-Add new files; leave old ones alone even when they are superseded.
+The archiver calls `raise_for_status()`, so a URL that has **not been mirrored yet**
+and does not resolve fails the catalog's deploy job — which is the maintainer's
+problem, not just mine. Already-mirrored images survive their source disappearing, but
+that is luck, not a plan: it is why the script carries a hardcoded exclusion list for
+URLs from a repository that went away. Add new files; leave old ones alone even when
+they are superseded.
 
 Only `raw.githubusercontent.com` and `i.imgur.com` URLs are archived at all. In
 particular, GitHub `user-attachments` URLs — what you get by dragging an image into an
