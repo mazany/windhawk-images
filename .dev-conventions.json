@@ -1,0 +1,4 @@
+{
+  "publish": "public",
+  "publishReason": "Hot-linked at a pinned SHA from published Windhawk mod source, so that commit must stay reachable."
+}
