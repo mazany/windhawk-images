@@ -1,0 +1,25 @@
+# LF in the repository, native line endings in the working tree.
+#
+# For a repository whose history was committed under `core.autocrlf=input` and which is not
+# being renormalized yet: new text is stored LF, but checkouts keep what the platform uses, so
+# adopting this file does not rewrite every line ending in the next commit. Prefer
+# `default.gitattributes` (`eol=lf`) for a new project - this profile exists to be adopted by
+# an existing one without a renormalization commit.
+* text=auto
+
+# Windows-only scripts that must keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binaries - never normalized, never diffed as text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.exe binary
+*.dll binary
+*.pdb binary
